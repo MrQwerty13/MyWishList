@@ -1,0 +1,7 @@
+1 | Механическая клавиатура | url:https://example.com/keyboard
+2 | Книга «Designing Data-Intensive Applications» | url:https://example.com/ddia
+3 | Умная колонка | url:https://example.com/speaker
+4 | Беспроводные наушники | url:https://example.com/headphones
+5 | Рюкзак для ноутбука | url:https://example.com/backpack
+6 | Настольная игра | url:https://example.com/boardgame
+7 | Сертификат в книжный | url:https://example.com/certificate

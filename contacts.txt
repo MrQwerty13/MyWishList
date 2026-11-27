@@ -1,0 +1,3 @@
+# Название | значение | ссылка (необязательно). Замени на свои контакты.
+Telegram | @your_nick | https://t.me/your_nick
+Почта | you@example.com | mailto:you@example.com

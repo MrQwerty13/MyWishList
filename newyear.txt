@@ -1,0 +1,6 @@
+1 | Raspberry Pi 5 | url:https://example.com/rpi5
+2 | Тёплый свитер | url:https://example.com/sweater
+3 | Термокружка | url:https://example.com/mug
+4 | Лампа для рабочего стола | url:https://example.com/lamp
+5 | Набор для 3D-печати | url:https://example.com/3dprint
+6 | Сертификат в кино | url:https://example.com/cinema
