@@ -1,7 +1,8 @@
-1 | Механическая клавиатура | url:https://example.com/keyboard
-2 | Книга «Designing Data-Intensive Applications» | url:https://example.com/ddia
-3 | Умная колонка | url:https://example.com/speaker
-4 | Беспроводные наушники | url:https://example.com/headphones
-5 | Рюкзак для ноутбука | url:https://example.com/backpack
-6 | Настольная игра | url:https://example.com/boardgame
-7 | Сертификат в книжный | url:https://example.com/certificate
+# Формат строки:  номер | Название | url:ссылка
+# Номер задаёт порядок. Первые 5 показываются на главной, остальные на странице полного списка.
+# Не меняй номер у подарка, который уже могли отметить как купленный.
+1 | Amazon Kindle Paperwhite 12 SE | url:https://biggeek.ru/products/elektronnaa-kniga-amazon-kindle-paperwhite-signature-edition-12th-gen-32gb-2024
+2 | iPod shuffle 4 (2 GB) | url:https://www.avito.ru/novoe_devyatkino/audio_i_video/ipod_shuffle_42gbnovyy_akbgarantiyadostavka_8523176377?slocation=621540&context=H4sIAAAAAAAA_wE_AMD_YToyOntzOjEzOiJsb2NhbFByaW9yaXR5IjtiOjA7czoxOiJ4IjtzOjE2OiJIQ3oyRkhiZUw2b1NEaHZlIjt9acqX6j8AAAA
+3 | Apple EarPods MiniJack | url:https://re-store.ru/catalog/MWU53/
+4 | Чехол для Raspberry Pi 4 | url:https://aliexpress.ru/item/1005005147221788.html?shpMethod=CAINIAO_FULFILLMENT_STD&sku_id=12000031855049037&spm=a2g2w.productlist.search_results.27.5d1d64db8xWpNr
+5 | Чехол на мой телефончик | url:https://market.yandex.ru/card/silikonovyy-chekhol-commo-shield-case-dlya-iphone-13-s-podderzhkoy-besprovodnoy-zaryadki-black/103566349592?do-waremd5=d9YFdhx5Ry26wiYCmzSX5A&cpc=G32KB2SaCMpTjkep6y4lqyZMhaLA3MTVNjfPk5abEnrSCytMeKB_2PCe4YQycUYZBke8P2Xm_SptFfAhBcIittJKOJs009LSDn6rIBe2hJidTbGgv9GB8EcFm46s36dbNK9EPEdMxb6NxZ2kMGr3hGVgzUI5rytzFJA7zPGdIFnAoZU1pu5Mxx0bKd_r7LoEKo-ylpgj8WDvdvj8jH2st-SUqvRN7VZQxwBfkZG2hDbA-OxR4Y7GX9HolDjSIayzwySN4skYq5V0zVfAavS4e8I-BqfFsYJevcIgBtFOEF-O48Z_X1GuR8hixsy_nwsHOQESZyLMAlDkMxlSujm-Boffj_ssQxDl2OR9c9b_TgwEbDIq1tOg2UXQwG7gRA6cTxpzic2yhJC3NXqCrshIpN3tRFUVvMslh9xzB9R39fe35BGPcP-VsXhY-znZK8IBe2qps5fY9KbhskyqBdMH2S9BZCcArfK45tg9zQ2g6MrI1bOip9Y3xL3d2NRNNeJCg_ArGuieyIlNgFj3_KYO0w%2C%2C&nid=75295640&ogV=404
