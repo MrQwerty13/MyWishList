@@ -3,26 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Мой вишлист</title>
+  <meta name="theme-color" content="#ffffff">
+  <title>Мой вишлист — Михаил</title>
   <link rel="stylesheet" href="/static/base.css">
   <link rel="stylesheet" href="/static/index.css">
 </head>
 <body>
-  <main>
-    <nav>
-      <a href="/" class="active">Главная</a>
-      <a href="/bought" >Кто что купил</a>
-      <a href="/contacts" >Контакты</a>
-      <a href="/rules" >Правила</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Мой вишлист — главная">
+      <span class="brand-mark" aria-hidden="true">М</span>
+      <span class="brand-copy"><strong>МИХАИЛ</strong><small>ЛИЧНЫЙ ВИШЛИСТ</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Основная навигация">
+      <a href="/" class="active">Вишлист</a>
+      <a href="/bought">Куплено</a>
+      <a href="/contacts">Контакты</a>
+      <a href="/rules">Правила</a>
     </nav>
-    <h1>Мой вишлист</h1>
-    <div class="boxes">
-      <section class="card" id="box-birthday"></section>
-    </div>
+  </header>
+  <main class="page-wrap">
+    <section class="hero">
+      <p class="eyebrow"><span class="eyebrow-line"></span>Подарки, которые хочется</p>
+      <h1>Мой <span>вишлист</span></h1>
+      <p class="lead">Здесь собраны вещи, которым я буду рад. Выберите подарок из списка — и отметьте его, чтобы другие не повторились.</p>
+    </section>
+    <section class="content-section" aria-labelledby="gift-heading">
+      <div class="section-heading">
+        <div><p class="section-kicker">СПИСОК ЖЕЛАНИЙ</p><h2 id="gift-heading">Идеи для подарка</h2></div>
+        <span class="section-mark" aria-hidden="true">01</span>
+      </div>
+      <section class="card gift-card" id="box-birthday" aria-live="polite"></section>
+    </section>
   </main>
-  <footer>
-    <div>© MrQwerty13 - Mikhail Pozur (2026-2027)</div>
-    <div>Python3.14 + Flask3.0.2</div>
+  <footer class="site-footer">
+    <span>© MrQwerty13 — Mikhail Pozur, 2026–2027</span>
+    <span>Сделано с заботой</span>
   </footer>
   <script src="/static/base.js"></script>
   <script src="/static/index.js"></script>

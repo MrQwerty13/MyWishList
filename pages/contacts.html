@@ -3,24 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Контакты</title>
+  <meta name="theme-color" content="#ffffff">
+  <title>Контакты — Мой вишлист</title>
   <link rel="stylesheet" href="/static/base.css">
   <link rel="stylesheet" href="/static/contacts.css">
 </head>
 <body>
-  <main>
-    <nav>
-      <a href="/" >Главная</a>
-      <a href="/bought" >Кто что купил</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Мой вишлист — главная">
+      <span class="brand-mark" aria-hidden="true">М</span>
+      <span class="brand-copy"><strong>МИХАИЛ</strong><small>ЛИЧНЫЙ ВИШЛИСТ</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Основная навигация">
+      <a href="/">Вишлист</a>
+      <a href="/bought">Куплено</a>
       <a href="/contacts" class="active">Контакты</a>
-      <a href="/rules" >Правила</a>
+      <a href="/rules">Правила</a>
     </nav>
-    <h1>Контакты</h1>
-    <ul class="gifts" id="contacts"></ul>
+  </header>
+  <main class="page-wrap">
+    <section class="hero">
+      <p class="eyebrow"><span class="eyebrow-line"></span>Будем на связи</p>
+      <h1>Мои <span>контакты</span></h1>
+      <p class="lead">Если нужно уточнить детали подарка или договориться о встрече — свяжитесь со мной удобным способом.</p>
+    </section>
+    <section class="content-section" aria-labelledby="contacts-heading">
+      <div class="section-heading">
+        <div><p class="section-kicker">КАК СВЯЗАТЬСЯ</p><h2 id="contacts-heading">Контактные данные</h2></div>
+        <span class="section-mark" aria-hidden="true">03</span>
+      </div>
+      <ul class="gifts card" id="contacts" aria-live="polite"></ul>
+    </section>
   </main>
-  <footer>
-    <div>© MrQwerty13 - Mikhail Pozur (2026-2027)</div>
-    <div>Python3.14 + Flask3.0.2</div>
+  <footer class="site-footer">
+    <span>© MrQwerty13 — Mikhail Pozur, 2026–2027</span>
+    <span>Сделано с заботой</span>
   </footer>
   <script src="/static/base.js"></script>
   <script src="/static/contacts.js"></script>

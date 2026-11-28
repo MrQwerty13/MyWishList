@@ -3,24 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Кто что купил</title>
+  <meta name="theme-color" content="#ffffff">
+  <title>Куплено — Мой вишлист</title>
   <link rel="stylesheet" href="/static/base.css">
   <link rel="stylesheet" href="/static/bought.css">
 </head>
 <body>
-  <main>
-    <nav>
-      <a href="/" >Главная</a>
-      <a href="/bought" class="active">Кто что купил</a>
-      <a href="/contacts" >Контакты</a>
-      <a href="/rules" >Правила</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Мой вишлист — главная">
+      <span class="brand-mark" aria-hidden="true">М</span>
+      <span class="brand-copy"><strong>МИХАИЛ</strong><small>ЛИЧНЫЙ ВИШЛИСТ</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Основная навигация">
+      <a href="/">Вишлист</a>
+      <a href="/bought" class="active">Куплено</a>
+      <a href="/contacts">Контакты</a>
+      <a href="/rules">Правила</a>
     </nav>
-    <h1>Кто что купил</h1>
-    <ul class="gifts" id="bought"></ul>
+  </header>
+  <main class="page-wrap">
+    <section class="hero">
+      <p class="eyebrow"><span class="eyebrow-line"></span>Уже выбрали</p>
+      <h1>Подарки <span>куплены</span></h1>
+      <p class="lead">Спасибо каждому, кто уже выбрал подарок. Здесь можно посмотреть, что зарезервировано.</p>
+    </section>
+    <section class="content-section" aria-labelledby="bought-heading">
+      <div class="section-heading">
+        <div><p class="section-kicker">СПИСОК ПОКУПОК</p><h2 id="bought-heading">Кто что выбрал</h2></div>
+        <span class="section-mark" aria-hidden="true">02</span>
+      </div>
+      <ul class="gifts card" id="bought" aria-live="polite"></ul>
+    </section>
   </main>
-  <footer>
-    <div>© MrQwerty13 - Mikhail Pozur (2026-2027)</div>
-    <div>Python3.14 + Flask3.0.2</div>
+  <footer class="site-footer">
+    <span>© MrQwerty13 — Mikhail Pozur, 2026–2027</span>
+    <span>Сделано с заботой</span>
   </footer>
   <script src="/static/base.js"></script>
   <script src="/static/bought.js"></script>

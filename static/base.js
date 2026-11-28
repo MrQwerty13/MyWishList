@@ -1,64 +1,89 @@
 async function api(url, opts) {
-  const r = await fetch(url, opts);
-  const d = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(d.error || "Ошибка");
-  return d;
+  const response = await fetch(url, opts);
+  let data = {};
+  try {
+    data = await response.json();
+  } catch {
+    data = {};
+  }
+  if (!response.ok) throw new Error(data.error || "Не удалось загрузить данные");
+  return data;
 }
 
 function el(tag, cls, text) {
-  const e = document.createElement(tag);
-  if (cls) e.className = cls;
-  if (text) e.textContent = text;
-  return e;
+  const element = document.createElement(tag);
+  if (cls) element.className = cls;
+  if (text !== undefined) element.textContent = text;
+  return element;
 }
 
-function renderGift(g, box, reload) {
-  const li = el("li", "gift-row" + (g.bought ? " bought" : ""));
-  const live = g.link && !g.bought;
-  const main = el(live ? "a" : "div", "gift-btn");
-  main.append(el("span", "gift-num", g.num + "."), el("span", "gift-name", g.name));
-  if (live) {
-    main.href = g.link;
+function renderGift(gift, box, reload) {
+  const item = el("li", "gift-row" + (gift.bought ? " bought" : ""));
+  const hasLink = gift.link && !gift.bought;
+  const main = el(hasLink ? "a" : "div", "gift-btn");
+  main.append(el("span", "gift-num", `${gift.num}.`), el("span", "gift-name", gift.name));
+
+  if (hasLink) {
+    main.href = gift.link;
     main.target = "_blank";
     main.rel = "noopener noreferrer";
     main.append(el("span", "gift-go", "↗"));
   }
-  li.append(main);
+  item.append(main);
 
   const side = el("div", "gift-side");
-  if (g.bought) {
-    side.append(el("span", "badge", "Куплено: " + g.bought_by));
+  if (gift.bought) {
+    side.append(el("span", "badge", `Куплено: ${gift.bought_by}`));
   } else {
-    const btn = el("button", "btn", "Я куплю");
-    btn.onclick = () => {
+    const buyButton = el("button", "btn", "Я куплю");
+    buyButton.type = "button";
+    buyButton.addEventListener("click", () => {
       const form = el("form", "buy-form");
       const input = el("input");
-      input.placeholder = "Твоё имя";
+      input.type = "text";
+      input.placeholder = "Ваше имя";
+      input.setAttribute("aria-label", "Ваше имя");
       input.maxLength = 40;
       input.required = true;
-      const ok = el("button", "btn primary", "Подтвердить");
-      ok.type = "submit";
-      const err = el("span", "error");
-      form.append(input, ok, err);
-      form.onsubmit = async (e) => {
-        e.preventDefault();
+
+      const submit = el("button", "btn primary", "Подтвердить");
+      submit.type = "submit";
+      const error = el("span", "error");
+      error.setAttribute("role", "alert");
+      form.append(input, submit, error);
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        submit.disabled = true;
+        submit.textContent = "Отправляем…";
+        error.textContent = "";
         try {
           await api("/api/buy", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ box, id: g.id, by: input.value }),
+            body: JSON.stringify({ box, id: gift.id, by: input.value }),
           });
-          reload();
-        } catch (ex) {
-          err.textContent = ex.message;
-          setTimeout(reload, 2000);
+          await reload();
+        } catch (exception) {
+          error.textContent = exception.message;
+          submit.disabled = false;
+          submit.textContent = "Подтвердить";
+          if (exception.message.startsWith("Уже куплено:")) {
+            window.setTimeout(reload, 1600);
+          }
         }
-      };
+      });
       side.replaceChildren(form);
       input.focus();
-    };
-    side.append(btn);
+    });
+    side.append(buyButton);
   }
-  li.append(side);
-  return li;
+  item.append(side);
+  return item;
 }
+
+document.querySelectorAll(".site-nav a").forEach((link) => {
+  if (link.pathname === window.location.pathname) {
+    link.classList.add("active");
+    link.setAttribute("aria-current", "page");
+  }
+});

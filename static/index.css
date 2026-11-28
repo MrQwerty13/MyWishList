@@ -1,3 +1,6 @@
-.boxes { display:grid; gap:20px; }
-.box-head { margin-bottom:14px; }
-.box-head h2 { margin:0; color:var(--accent); }
+.boxes { display: grid; gap: 20px; }
+.box-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 24px; border-bottom: 1px solid var(--line); }
+.box-head h2 { margin: 0; color: var(--navy); font-size: .9rem; font-weight: 700; letter-spacing: .025em; }
+.box-count { color: var(--muted); font-size: .77rem; }
+.gift-card .gifts { padding-top: 5px; padding-bottom: 5px; }
+.gift-card > .muted { margin: 0; padding: 25px 24px; }

@@ -1,18 +1,31 @@
 async function load() {
-  const ul = document.getElementById("contacts");
+  const list = document.getElementById("contacts");
+  list.setAttribute("aria-busy", "true");
   try {
-    const items = await api("/api/contacts");
-    ul.replaceChildren(...items.map((c) => {
-      const li = el("li", "gift");
-      li.append(el("span", "gift-price", c.label));
-      const v = el(c.link ? "a" : "span", "gift-name", c.value);
-      if (c.link) v.href = c.link;
-      li.append(v);
-      return li;
+    const contacts = await api("/api/contacts");
+    if (!contacts.length) {
+      list.replaceChildren(el("li", "muted", "Контактные данные пока не добавлены."));
+      return;
+    }
+
+    list.replaceChildren(...contacts.map((contact) => {
+      const row = el("li", "gift");
+      row.append(el("span", "gift-price", contact.label));
+
+      const value = el(contact.link ? "a" : "span", "gift-name", contact.value);
+      if (contact.link) {
+        value.href = contact.link;
+        value.target = "_blank";
+        value.rel = "noopener noreferrer";
+      }
+      row.append(value);
+      return row;
     }));
-    if (!items.length) ul.append(el("li", "muted", "Заполни contacts.txt"));
-  } catch (e) {
-    ul.textContent = e.message;
+  } catch (error) {
+    list.replaceChildren(el("li", "muted", error.message));
+  } finally {
+    list.removeAttribute("aria-busy");
   }
 }
+
 load();
