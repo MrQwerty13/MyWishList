@@ -1,13 +1,31 @@
+import hmac
 import threading
 import time
+from functools import wraps
+from urllib.parse import urlsplit
 
-from flask import Blueprint, abort, jsonify, request
+from flask import Blueprint, abort, jsonify, request, session
 
-from config import BOXES
-from storage import load_bought, read_contacts, read_gifts, save_bought
+from config import BOXES, PASS_FILE
+from storage import add_gift, delete_gift, load_bought, read_contacts, read_gifts, save_bought
 
 api = Blueprint("api", __name__, url_prefix="/api")
 lock = threading.Lock()
+
+
+def admin_required(view):
+    @wraps(view)
+    def wrapped(*args, **kwargs):
+        if not session.get("admin_authenticated"):
+            return jsonify(error="Сначала войдите в панель администратора"), 401
+        return view(*args, **kwargs)
+
+    return wrapped
+
+
+def request_data():
+    data = request.get_json(silent=True)
+    return data if isinstance(data, dict) else {}
 
 
 @api.route("/gifts/<box>")
@@ -29,17 +47,17 @@ def api_gifts(box):
 
 @api.route("/buy", methods=["POST"])
 def api_buy():
-    data = request.get_json(silent=True) or {}
+    data = request_data()
     box, gid = data.get("box"), data.get("id")
     by = str(data.get("by", "")).strip()[:40]
     if box not in BOXES:
         return jsonify(error="Неизвестная коробка"), 400
     if not by:
         return jsonify(error="Напиши своё имя"), 400
-    gift = next((g for g in read_gifts(box) if g["id"] == gid), None)
-    if not gift:
-        return jsonify(error="Такого подарка нет в списке"), 404
     with lock:
+        gift = next((g for g in read_gifts(box) if g["id"] == gid), None)
+        if not gift:
+            return jsonify(error="Такого подарка нет в списке"), 404
         bought = load_bought()
         if gid in bought:
             return jsonify(error=f"Уже куплено: {bought[gid]['by']}"), 409
@@ -59,3 +77,84 @@ def api_bought():
 @api.route("/contacts")
 def api_contacts():
     return jsonify(read_contacts())
+
+
+@api.route("/admin/login", methods=["POST"])
+def api_admin_login():
+    data = request_data()
+    password = data.get("password")
+    if not isinstance(password, str):
+        return jsonify(error="Введите пароль"), 400
+    try:
+        configured_password = PASS_FILE.read_text(encoding="utf-8").strip()
+    except FileNotFoundError:
+        return jsonify(error="Файл pass.txt не найден. Создайте его и укажите пароль."), 503
+    except OSError:
+        return jsonify(error="Не удалось прочитать pass.txt"), 500
+    if not configured_password:
+        return jsonify(error="Файл pass.txt пуст. Укажите в нём пароль."), 503
+    if not hmac.compare_digest(password, configured_password):
+        return jsonify(error="Неверный пароль"), 401
+    session.clear()
+    session["admin_authenticated"] = True
+    return jsonify(ok=True)
+
+
+@api.route("/admin/logout", methods=["POST"])
+def api_admin_logout():
+    session.clear()
+    return jsonify(ok=True)
+
+
+@api.route("/admin/gifts")
+@admin_required
+def api_admin_gifts():
+    return jsonify(read_gifts("birthday"))
+
+
+@api.route("/admin/gifts", methods=["POST"])
+@admin_required
+def api_admin_add_gift():
+    data = request_data()
+    name = data.get("name")
+    link = data.get("link")
+    if not isinstance(name, str) or not name.strip():
+        return jsonify(error="Введите название подарка"), 400
+    name = name.strip()
+    if len(name) > 200 or "|" in name or "\n" in name or "\r" in name:
+        return jsonify(error="Название должно быть не длиннее 200 символов и без символа |"), 400
+    if not isinstance(link, str) or not link.strip():
+        return jsonify(error="Введите ссылку на подарок"), 400
+    link = link.strip()
+    if len(link) > 2048:
+        return jsonify(error="Ссылка слишком длинная"), 400
+    parsed_link = None
+    try:
+        parsed_link = urlsplit(link)
+        hostname = parsed_link.hostname
+    except ValueError:
+        hostname = None
+    if (
+        any(ord(character) < 32 for character in link)
+        or parsed_link is None
+        or parsed_link.scheme not in ("http", "https")
+        or not hostname
+    ):
+        return jsonify(error="Ссылка должна начинаться с http:// или https://"), 400
+
+    with lock:
+        gift = add_gift("birthday", name, link)
+    return jsonify(gift), 201
+
+
+@api.route("/admin/gifts/<int:number>", methods=["DELETE"])
+@admin_required
+def api_admin_delete_gift(number):
+    gift_id = f"birthday-{number}"
+    with lock:
+        bought = load_bought()
+        if gift_id in bought:
+            return jsonify(error="Нельзя удалить подарок, который уже отметили как купленный"), 409
+        if not delete_gift("birthday", number):
+            return jsonify(error="Подарок с таким номером не найден"), 404
+    return jsonify(ok=True)

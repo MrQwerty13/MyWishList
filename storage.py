@@ -1,5 +1,6 @@
 import json
 import os
+import tempfile
 
 from config import BOUGHT_FILE, BOXES, CONTACTS_FILE
 
@@ -39,6 +40,49 @@ def read_gifts(box):
         seen.add(gid)
         gifts.append({"id": gid, "num": num, "name": name, "link": link})
     return sorted(gifts, key=lambda g: g["num"])
+
+
+def _write_gift_lines(path, lines):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, temp_name = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as temp_file:
+            temp_file.writelines(lines)
+        os.replace(temp_name, path)
+    except Exception:
+        if os.path.exists(temp_name):
+            os.unlink(temp_name)
+        raise
+
+
+def add_gift(box, name, link):
+    path = BOXES[box]["file"]
+    gifts = read_gifts(box)
+    number = max((gift["num"] for gift in gifts), default=0) + 1
+    lines = path.read_text(encoding="utf-8").splitlines(keepends=True) if path.exists() else []
+    if lines and not lines[-1].endswith(("\n", "\r")):
+        lines[-1] += "\n"
+    lines.append(f"{number} | {name} | url:{link}\n")
+    _write_gift_lines(path, lines)
+    return {"id": f"{box}-{number}", "num": number, "name": name, "link": link}
+
+
+def delete_gift(box, number):
+    path = BOXES[box]["file"]
+    if not path.exists():
+        return False
+    kept_lines = []
+    removed = False
+    for raw in path.read_text(encoding="utf-8").splitlines(keepends=True):
+        line = raw.strip()
+        parts = [part.strip() for part in line.split("|")]
+        if parts and parts[0].isdigit() and int(parts[0]) == number:
+            removed = True
+        else:
+            kept_lines.append(raw)
+    if removed:
+        _write_gift_lines(path, kept_lines)
+    return removed
 
 
 def load_bought():

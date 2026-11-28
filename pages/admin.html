@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Управление вишлистом</title>
+  <link rel="stylesheet" href="/static/base.css">
+  <link rel="stylesheet" href="/static/admin.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Мой вишлист — главная">
+      <span class="brand-mark" aria-hidden="true">М</span>
+      <span class="brand-copy"><strong>МИХАИЛ</strong><small>УПРАВЛЕНИЕ ВИШЛИСТОМ</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Навигация">
+      <a href="/">Вернуться к вишлисту</a>
+    </nav>
+  </header>
+  <main class="page-wrap admin-page">
+    <section class="hero">
+      <p class="eyebrow"><span class="eyebrow-line"></span>Только для владельца</p>
+      <h1>Управление <span>подарками</span></h1>
+      <p class="lead">Добавляйте новые идеи и удаляйте подарки, которые больше не нужны.</p>
+    </section>
+
+    <section class="card admin-card" id="login-panel">
+      <div class="admin-card-heading">
+        <p class="section-kicker">ЗАЩИЩЁННЫЙ ДОСТУП</p>
+        <h2>Введите пароль</h2>
+      </div>
+      <form id="login-form" class="admin-form">
+        <label for="admin-password">Пароль администратора</label>
+        <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+        <button class="btn primary" type="submit">Войти</button>
+        <p class="admin-message" id="login-message" role="alert"></p>
+      </form>
+    </section>
+
+    <section class="admin-panel" id="management-panel" hidden>
+      <div class="admin-panel-top">
+        <div>
+          <p class="section-kicker">СПИСОК ЖЕЛАНИЙ</p>
+          <h2>День рождения</h2>
+        </div>
+        <button class="btn" id="logout-button" type="button">Выйти</button>
+      </div>
+
+      <section class="card admin-card">
+        <div class="admin-card-heading">
+          <p class="section-kicker">НОВАЯ ИДЕЯ</p>
+          <h2>Добавить подарок</h2>
+          <p class="admin-hint">Номер назначится автоматически.</p>
+        </div>
+        <form id="add-form" class="admin-form">
+          <label for="gift-name">Название</label>
+          <input id="gift-name" name="name" type="text" maxlength="200" required>
+          <label for="gift-link">Ссылка на подарок</label>
+          <input id="gift-link" name="link" type="url" inputmode="url" placeholder="https://…" maxlength="2048" required>
+          <button class="btn primary" type="submit">Добавить подарок</button>
+          <p class="admin-message" id="add-message" role="status"></p>
+        </form>
+      </section>
+
+      <section class="card admin-card delete-card">
+        <div class="admin-card-heading">
+          <p class="section-kicker">УДАЛЕНИЕ</p>
+          <h2>Убрать подарок</h2>
+          <p class="admin-hint">Купленные подарки удалить нельзя.</p>
+        </div>
+        <form id="delete-form" class="admin-form delete-form">
+          <label for="gift-number">Номер подарка</label>
+          <select id="gift-number" name="number" required>
+            <option value="">Загрузка списка…</option>
+          </select>
+          <button class="btn" type="submit">Удалить выбранный</button>
+          <p class="admin-message" id="delete-message" role="alert"></p>
+        </form>
+      </section>
+
+      <section class="gift-overview" aria-labelledby="gift-overview-title">
+        <div class="section-heading">
+          <div><p class="section-kicker">ТЕКУЩИЕ ПОЗИЦИИ</p><h2 id="gift-overview-title">Подарки в списке</h2></div>
+          <span class="section-mark" id="gift-count"></span>
+        </div>
+        <ul class="gifts card" id="admin-gifts" aria-live="polite"></ul>
+      </section>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <span>© <a href="https://github.com/MrQwerty13" target="_blank" rel="noopener noreferrer">MrQwerty13</a> — Mikhail Pozur, 2026–2027</span>
+    <span>Сделано с заботой</span>
+  </footer>
+  <script src="/static/base.js"></script>
+  <script src="/static/admin.js"></script>
+</body>
+</html>

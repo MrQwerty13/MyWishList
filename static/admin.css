@@ -1,0 +1,41 @@
+.admin-page { max-width: 820px; }
+.admin-page .hero { margin-bottom: 42px; }
+.admin-card { padding: 27px 30px; }
+.admin-card-heading { margin-bottom: 20px; }
+.admin-card-heading h2, .admin-panel-top h2 { margin: 0; color: var(--ink); font-size: 1.25rem; font-weight: 600; letter-spacing: -.03em; }
+.admin-card-heading .section-kicker, .admin-panel-top .section-kicker { margin: 0 0 7px; }
+.admin-hint { margin: 7px 0 0; color: var(--muted); font-size: .85rem; }
+.admin-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px 12px; }
+.admin-form label { grid-column: 1 / -1; margin: 2px 0 -7px; color: var(--ink); font-size: .82rem; font-weight: 600; }
+.admin-form input, .admin-form select {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--ink);
+}
+.admin-form input::placeholder { color: var(--muted); }
+.admin-form .admin-message { grid-column: 1 / -1; min-height: 0; margin: 0; color: var(--navy); font-size: .84rem; }
+.admin-form .admin-message:empty { display: none; }
+.admin-panel { display: grid; gap: 20px; }
+.admin-panel[hidden] { display: none; }
+.admin-panel-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.admin-panel-top .btn { align-self: center; }
+.gift-overview { margin-top: 20px; }
+.gift-overview .gifts { padding-top: 4px; padding-bottom: 4px; }
+.gift-overview .gift { gap: 14px; }
+.gift-overview .gift-main { min-width: 0; }
+.gift-overview .gift-link { max-width: 42%; overflow: hidden; color: var(--navy); font-size: .78rem; text-overflow: ellipsis; white-space: nowrap; }
+.delete-form select { min-width: 0; }
+.admin-form button:disabled { cursor: wait; opacity: .6; }
+
+@media (max-width: 560px) {
+  .admin-card { padding: 22px 18px; }
+  .admin-form { grid-template-columns: 1fr; }
+  .admin-form label, .admin-form .admin-message { grid-column: 1; }
+  .admin-panel-top { align-items: flex-start; }
+  .gift-overview .gift { align-items: flex-start; flex-direction: column; }
+  .gift-overview .gift-link { max-width: 100%; }
+}

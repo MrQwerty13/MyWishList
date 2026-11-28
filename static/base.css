@@ -211,6 +211,9 @@ a.gift-btn:hover .gift-name { color: var(--navy); }
   font-size: .75rem;
 }
 
+.site-footer a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; transition: color .2s ease; }
+.site-footer a:hover { color: var(--navy); text-decoration-color: currentColor; }
+
 @keyframes page-enter {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
