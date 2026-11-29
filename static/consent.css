@@ -1,0 +1,74 @@
+.rules-consent {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(16, 43, 76, .42);
+  animation: consent-fade-in .2s ease-out both;
+}
+
+.rules-consent[hidden] { display: none; }
+.consent-card {
+  width: min(100%, 480px);
+  padding: clamp(25px, 6vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow: 0 24px 80px rgba(16, 43, 76, .2);
+  animation: consent-card-in .28s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+.consent-mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 22px;
+  border-radius: 12px;
+  background: var(--navy);
+  color: var(--white);
+  font-family: Georgia, serif;
+  font-size: 23px;
+}
+
+.consent-card h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.45rem, 5vw, 1.8rem);
+  font-weight: 600;
+  letter-spacing: -.045em;
+  line-height: 1.25;
+}
+
+.consent-card h2 a {
+  color: var(--navy);
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+}
+
+.consent-card h2 a:hover { text-decoration-color: currentColor; }
+.consent-copy { margin: 12px 0 24px; color: var(--muted); font-size: .9rem; line-height: 1.7; }
+.consent-actions { display: grid; gap: 9px; }
+.consent-actions .btn { width: 100%; min-height: 44px; }
+.consent-actions .consent-study { background: var(--navy); color: var(--white); }
+.consent-actions .consent-study:hover { background: var(--navy-deep); }
+.consent-actions .consent-refuse { border-color: transparent; color: var(--muted); }
+.consent-actions .consent-refuse:hover { border-color: var(--line); background: var(--soft); color: var(--ink); }
+
+body.consent-open { overflow: hidden; }
+
+@keyframes consent-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes consent-card-in {
+  from { opacity: 0; transform: translateY(10px) scale(.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rules-consent, .consent-card { animation: none; }
+}

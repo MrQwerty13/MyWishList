@@ -7,8 +7,9 @@
   <title>Управление вишлистом</title>
   <link rel="stylesheet" href="/static/base.css">
   <link rel="stylesheet" href="/static/admin.css">
+  <link rel="stylesheet" href="/static/consent.css">
 </head>
-<body>
+<body class="admin-body">
   <header class="site-header">
     <a class="brand" href="/" aria-label="Мой вишлист — главная">
       <span class="brand-mark" aria-hidden="true">М</span>
@@ -20,12 +21,14 @@
   </header>
   <main class="page-wrap admin-page">
     <section class="hero">
-      <p class="eyebrow"><span class="eyebrow-line"></span>Только для владельца</p>
-      <h1>Управление <span>подарками</span></h1>
-      <p class="lead">Добавляйте новые идеи и удаляйте подарки, которые больше не нужны.</p>
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line"></span>ПАНЕЛЬ ВЛАДЕЛЬЦА</p>
+        <h1>Управление <span>подарками</span></h1>
+      </div>
+      <a class="admin-back" href="/">← К вишлисту</a>
     </section>
 
-    <section class="card admin-card" id="login-panel">
+    <section class="card admin-card login-panel" id="login-panel">
       <div class="admin-card-heading">
         <p class="section-kicker">ЗАЩИЩЁННЫЙ ДОСТУП</p>
         <h2>Введите пароль</h2>
@@ -41,51 +44,51 @@
     <section class="admin-panel" id="management-panel" hidden>
       <div class="admin-panel-top">
         <div>
-          <p class="section-kicker">СПИСОК ЖЕЛАНИЙ</p>
+          <p class="section-kicker">СПИСОК ЖЕЛАНИЙ · <span id="gift-count">00</span></p>
           <h2>День рождения</h2>
         </div>
         <button class="btn" id="logout-button" type="button">Выйти</button>
       </div>
 
-      <section class="card admin-card">
-        <div class="admin-card-heading">
-          <p class="section-kicker">НОВАЯ ИДЕЯ</p>
-          <h2>Добавить подарок</h2>
-          <p class="admin-hint">Номер назначится автоматически.</p>
-        </div>
-        <form id="add-form" class="admin-form">
-          <label for="gift-name">Название</label>
-          <input id="gift-name" name="name" type="text" maxlength="200" required>
-          <label for="gift-link">Ссылка на подарок</label>
-          <input id="gift-link" name="link" type="url" inputmode="url" placeholder="https://…" maxlength="2048" required>
-          <button class="btn primary" type="submit">Добавить подарок</button>
-          <p class="admin-message" id="add-message" role="status"></p>
-        </form>
-      </section>
+      <div class="admin-tools">
+        <section class="card admin-card">
+          <div class="admin-card-heading">
+            <p class="section-kicker">НОВАЯ ИДЕЯ</p>
+            <h2>Добавить подарок</h2>
+          </div>
+          <form id="add-form" class="admin-form">
+            <div class="admin-field">
+              <label for="gift-name">Название</label>
+              <input id="gift-name" name="name" type="text" maxlength="200" placeholder="Например, книга" required>
+            </div>
+            <div class="admin-field">
+              <label for="gift-link">Ссылка</label>
+              <input id="gift-link" name="link" type="url" inputmode="url" placeholder="https://…" maxlength="2048" required>
+            </div>
+            <p class="admin-hint">Номер назначится автоматически.</p>
+            <button class="btn primary" type="submit">Добавить</button>
+            <p class="admin-message" id="add-message" role="status"></p>
+          </form>
+        </section>
 
-      <section class="card admin-card delete-card">
-        <div class="admin-card-heading">
-          <p class="section-kicker">УДАЛЕНИЕ</p>
-          <h2>Убрать подарок</h2>
-          <p class="admin-hint">Купленные подарки удалить нельзя.</p>
-        </div>
-        <form id="delete-form" class="admin-form delete-form">
-          <label for="gift-number">Номер подарка</label>
-          <select id="gift-number" name="number" required>
-            <option value="">Загрузка списка…</option>
-          </select>
-          <button class="btn" type="submit">Удалить выбранный</button>
-          <p class="admin-message" id="delete-message" role="alert"></p>
-        </form>
-      </section>
-
-      <section class="gift-overview" aria-labelledby="gift-overview-title">
-        <div class="section-heading">
-          <div><p class="section-kicker">ТЕКУЩИЕ ПОЗИЦИИ</p><h2 id="gift-overview-title">Подарки в списке</h2></div>
-          <span class="section-mark" id="gift-count"></span>
-        </div>
-        <ul class="gifts card" id="admin-gifts" aria-live="polite"></ul>
-      </section>
+        <section class="card admin-card delete-card">
+          <div class="admin-card-heading">
+            <p class="section-kicker">УДАЛЕНИЕ</p>
+            <h2>Убрать подарок</h2>
+            </div>
+            <form id="delete-form" class="admin-form">
+              <div class="admin-field">
+                <label for="gift-number">Выберите подарок</label>
+                <select id="gift-number" name="number" required>
+                  <option value="">Загрузка списка…</option>
+                </select>
+              </div>
+              <p class="admin-hint">Купленные подарки удалить нельзя.</p>
+              <button class="btn" type="submit">Удалить выбранный</button>
+              <p class="admin-message" id="delete-message" role="alert"></p>
+            </form>
+        </section>
+      </div>
     </section>
   </main>
   <footer class="site-footer">
@@ -94,5 +97,6 @@
   </footer>
   <script src="/static/base.js"></script>
   <script src="/static/admin.js"></script>
+  <script src="/static/consent.js"></script>
 </body>
 </html>

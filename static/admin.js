@@ -4,7 +4,6 @@ const loginForm = document.getElementById("login-form");
 const loginMessage = document.getElementById("login-message");
 const addForm = document.getElementById("add-form");
 const deleteForm = document.getElementById("delete-form");
-const giftsList = document.getElementById("admin-gifts");
 const giftNumber = document.getElementById("gift-number");
 
 async function adminRequest(url, options) {
@@ -23,24 +22,8 @@ function showManagement() {
 async function loadGifts() {
   const gifts = await adminRequest("/api/admin/gifts");
   const options = [new Option("Выберите подарок", "")];
-  const rows = gifts.map((gift) => {
-    options.push(new Option(`${gift.num}. ${gift.name}`, gift.num));
-    const row = el("li", "gift");
-    const main = el("div", "gift-main");
-    main.append(el("span", "gift-name", `${gift.num}. ${gift.name}`));
-    const link = el("a", "gift-link", gift.link || "Ссылка не указана");
-    if (gift.link) {
-      link.href = gift.link;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-    }
-    row.append(main, link);
-    return row;
-  });
-
+  gifts.forEach((gift) => options.push(new Option(`${gift.num}. ${gift.name}`, gift.num)));
   giftNumber.replaceChildren(...options);
-  giftsList.replaceChildren(...rows);
-  if (!gifts.length) giftsList.append(el("li", "muted", "Подарков пока нет."));
   document.getElementById("gift-count").textContent = String(gifts.length).padStart(2, "0");
 }
 
@@ -121,8 +104,8 @@ document.getElementById("logout-button").addEventListener("click", async () => {
   }
 });
 
-adminRequest("/api/admin/gifts")
-  .then(showManagement)
+adminRequest("/api/admin/session")
+  .then((state) => state.authenticated ? showManagement() : undefined)
   .catch((error) => {
-    if (!error.message.startsWith("Сначала войдите")) loginMessage.textContent = error.message;
+    loginMessage.textContent = error.message;
   });

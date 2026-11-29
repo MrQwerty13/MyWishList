@@ -106,6 +106,11 @@ def api_admin_logout():
     return jsonify(ok=True)
 
 
+@api.route("/admin/session")
+def api_admin_session():
+    return jsonify(authenticated=bool(session.get("admin_authenticated")))
+
+
 @api.route("/admin/gifts")
 @admin_required
 def api_admin_gifts():
