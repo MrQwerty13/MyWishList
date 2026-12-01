@@ -5,6 +5,7 @@ from flask import Flask
 from .api import api
 from .config import BASE
 from .pages import pages
+from .storage import migrate_legacy_bought
 
 __all__ = ["app", "create_app", "run"]
 
@@ -22,6 +23,7 @@ def create_app():
     )
     application.register_blueprint(api)
     application.register_blueprint(pages)
+    migrate_legacy_bought()
     return application
 
 

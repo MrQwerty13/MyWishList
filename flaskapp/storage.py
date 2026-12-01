@@ -2,7 +2,45 @@ import json
 import os
 import tempfile
 
-from .config import BOUGHT_FILE, BOXES, CONTACTS_FILE
+from .config import BOUGHT_FILE, CONTACTS_FILE, EVENTS_DIR
+
+LEGACY_BOXES = {"birthday": "день рождения"}
+
+
+def list_events():
+    """Все события: каждый txt-файл в events/ — один вишлист."""
+    if not EVENTS_DIR.is_dir():
+        return []
+    events = []
+    for path in EVENTS_DIR.glob("*.txt"):
+        stem = path.stem
+        if not stem.strip():
+            continue
+        title = stem.strip()
+        events.append({"id": stem, "title": title[0].upper() + title[1:], "file": path})
+    events.sort(key=lambda event: event["id"].casefold())
+    return events
+
+
+def get_event(box):
+    if not isinstance(box, str) or not box:
+        return None
+    return next((event for event in list_events() if event["id"] == box), None)
+
+
+def create_event(title):
+    if get_event(title) is not None:
+        return None
+    for event in list_events():
+        if event["id"].casefold() == title.casefold():
+            return None
+    EVENTS_DIR.mkdir(parents=True, exist_ok=True)
+    path = EVENTS_DIR / f"{title}.txt"
+    path.write_text(
+        "# Формат строки: 1 | Название | url:https://ссылка-на-товар\n",
+        encoding="utf-8",
+    )
+    return {"id": title, "title": title[0].upper() + title[1:]}
 
 
 def split_line(line, n):
@@ -18,7 +56,10 @@ def clean_link(link):
 
 def read_gifts(box):
     """Строка файла: 1 | Название | url:https://..."""
-    path = BOXES[box]["file"]
+    event = get_event(box)
+    if event is None:
+        return []
+    path = event["file"]
     if not path.exists():
         return []
     gifts, seen = [], set()
@@ -56,7 +97,10 @@ def _write_gift_lines(path, lines):
 
 
 def add_gift(box, name, link):
-    path = BOXES[box]["file"]
+    event = get_event(box)
+    if event is None:
+        return None
+    path = event["file"]
     gifts = read_gifts(box)
     number = max((gift["num"] for gift in gifts), default=0) + 1
     lines = path.read_text(encoding="utf-8").splitlines(keepends=True) if path.exists() else []
@@ -68,7 +112,10 @@ def add_gift(box, name, link):
 
 
 def delete_gift(box, number):
-    path = BOXES[box]["file"]
+    event = get_event(box)
+    if event is None:
+        return False
+    path = event["file"]
     if not path.exists():
         return False
     kept_lines = []
@@ -98,6 +145,29 @@ def save_bought(data):
     tmp = BOUGHT_FILE.with_suffix(".tmp")
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
     os.replace(tmp, BOUGHT_FILE)
+
+
+def migrate_legacy_bought():
+    """Переносит записи из старого формата (box «birthday») в новые события."""
+    bought = load_bought()
+    if not bought:
+        return
+    changed = False
+    for key in list(bought):
+        entry = bought[key]
+        new_box = LEGACY_BOXES.get(entry.get("box"))
+        if new_box is None or get_event(new_box) is None:
+            continue
+        if "-" not in key:
+            continue
+        number = key.split("-", 1)[1]
+        new_key = f"{new_box}-{number}"
+        del bought[key]
+        entry["box"] = new_box
+        bought.setdefault(new_key, entry)
+        changed = True
+    if changed:
+        save_bought(bought)
 
 
 def read_contacts():

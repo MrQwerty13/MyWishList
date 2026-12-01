@@ -43,10 +43,34 @@
 
 .admin-tools {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   align-items: stretch;
   gap: 12px;
 }
+
+.admin-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.admin-event-label { color: var(--muted); font-size: .76rem; font-weight: 600; }
+
+.admin-event-select {
+  min-height: 40px;
+  min-width: 160px;
+  max-width: 240px;
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: .84rem;
+}
+
+.event-form .admin-field { grid-column: 1 / -1; }
 
 .admin-form {
   display: grid;
