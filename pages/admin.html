@@ -45,9 +45,13 @@
       <div class="admin-panel-top">
         <div>
           <p class="section-kicker">СПИСОК ЖЕЛАНИЙ · <span id="gift-count">00</span></p>
-          <h2>День рождения</h2>
+          <h2 id="event-title">Событие</h2>
         </div>
-        <button class="btn" id="logout-button" type="button">Выйти</button>
+        <div class="admin-top-actions">
+          <label class="admin-event-label" for="event-select">Событие</label>
+          <select id="event-select" class="admin-event-select" aria-label="Выберите событие"></select>
+          <button class="btn" id="logout-button" type="button">Выйти</button>
+        </div>
       </div>
 
       <div class="admin-tools">
@@ -87,6 +91,22 @@
               <button class="btn" type="submit">Удалить выбранный</button>
               <p class="admin-message" id="delete-message" role="alert"></p>
             </form>
+        </section>
+
+        <section class="card admin-card">
+          <div class="admin-card-heading">
+            <p class="section-kicker">НОВОЕ СОБЫТИЕ</p>
+            <h2>Создать событие</h2>
+          </div>
+          <form id="event-form" class="admin-form">
+            <div class="admin-field">
+              <label for="event-name">Название</label>
+              <input id="event-name" name="title" type="text" maxlength="100" placeholder="Например, Новый год" required>
+            </div>
+            <p class="admin-hint">Появится вкладкой на главной странице.</p>
+            <button class="btn primary" type="submit">Создать</button>
+            <p class="admin-message" id="event-message" role="status"></p>
+          </form>
         </section>
       </div>
     </section>

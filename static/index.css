@@ -1,4 +1,18 @@
 .boxes { display: grid; gap: 20px; }
+.event-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.event-tab {
+  padding: 9px 17px;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  background: var(--white);
+  color: var(--muted);
+  cursor: pointer;
+  font-size: .85rem;
+  font-weight: 600;
+  transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.event-tab:hover { transform: translateY(-1px); border-color: var(--navy); color: var(--navy); }
+.event-tab.active { border-color: var(--navy); background: var(--navy); color: var(--white); }
 .box-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 24px; border-bottom: 1px solid var(--line); }
 .box-head h2 { margin: 0; color: var(--navy); font-size: .9rem; font-weight: 700; letter-spacing: .025em; }
 .box-count { color: var(--muted); font-size: .77rem; }

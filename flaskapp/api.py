@@ -6,8 +6,18 @@ from urllib.parse import urlsplit
 
 from flask import Blueprint, abort, jsonify, request, session
 
-from .config import BOXES, PASS_FILE
-from .storage import add_gift, delete_gift, load_bought, read_contacts, read_gifts, save_bought
+from .config import PASS_FILE
+from .storage import (
+    add_gift,
+    create_event,
+    delete_gift,
+    get_event,
+    list_events,
+    load_bought,
+    read_contacts,
+    read_gifts,
+    save_bought,
+)
 
 api = Blueprint("api", __name__, url_prefix="/api")
 lock = threading.Lock()
@@ -28,9 +38,31 @@ def request_data():
     return data if isinstance(data, dict) else {}
 
 
+def admin_box():
+    box = request.args.get("box", "")
+    if get_event(box) is None:
+        return None
+    return box
+
+
+@api.route("/events")
+def api_events():
+    events = []
+    for event in list_events():
+        events.append(
+            {
+                "id": event["id"],
+                "title": event["title"],
+                "total": len(read_gifts(event["id"])),
+            }
+        )
+    return jsonify(events)
+
+
 @api.route("/gifts/<box>")
 def api_gifts(box):
-    if box not in BOXES:
+    event = get_event(box)
+    if event is None:
         abort(404)
     gifts = read_gifts(box)
     bought = load_bought()
@@ -42,7 +74,7 @@ def api_gifts(box):
     limit = request.args.get("limit", type=int)
     if limit:
         gifts = gifts[:limit]
-    return jsonify({"title": BOXES[box]["title"], "total": total, "gifts": gifts})
+    return jsonify({"title": event["title"], "total": total, "gifts": gifts})
 
 
 @api.route("/buy", methods=["POST"])
@@ -50,7 +82,7 @@ def api_buy():
     data = request_data()
     box, gid = data.get("box"), data.get("id")
     by = str(data.get("by", "")).strip()[:40]
-    if box not in BOXES:
+    if get_event(box) is None:
         return jsonify(error="Неизвестная коробка"), 400
     if not by:
         return jsonify(error="Напиши своё имя"), 400
@@ -70,7 +102,8 @@ def api_buy():
 def api_bought():
     items = sorted(load_bought().values(), key=lambda x: x["at"], reverse=True)
     for i in items:
-        i["box_title"] = BOXES.get(i["box"], {}).get("title", i["box"])
+        event = get_event(i["box"])
+        i["box_title"] = event["title"] if event else i["box"]
     return jsonify(items)
 
 
@@ -111,15 +144,47 @@ def api_admin_session():
     return jsonify(authenticated=bool(session.get("admin_authenticated")))
 
 
+@api.route("/admin/events", methods=["POST"])
+@admin_required
+def api_admin_create_event():
+    data = request_data()
+    title = data.get("title")
+    if not isinstance(title, str) or not title.strip():
+        return jsonify(error="Введите название события"), 400
+    title = title.strip()
+    if title.lower().endswith(".txt"):
+        title = title[:-4].strip()
+    if not title:
+        return jsonify(error="Введите название события"), 400
+    if len(title) > 100:
+        return jsonify(error="Название слишком длинное (максимум 100 символов)"), 400
+    if title.startswith(".") or title in (".", "..") or any(
+        character in title for character in ("/", "\\", "\0")
+    ):
+        return jsonify(error="Название содержит недопустимые символы"), 400
+    if any(ord(character) < 32 for character in title):
+        return jsonify(error="Название содержит недопустимые символы"), 400
+    event = create_event(title)
+    if event is None:
+        return jsonify(error="Событие с таким названием уже существует"), 409
+    return jsonify(event), 201
+
+
 @api.route("/admin/gifts")
 @admin_required
 def api_admin_gifts():
-    return jsonify(read_gifts("birthday"))
+    box = admin_box()
+    if box is None:
+        return jsonify(error="Событие не найдено"), 400
+    return jsonify(read_gifts(box))
 
 
 @api.route("/admin/gifts", methods=["POST"])
 @admin_required
 def api_admin_add_gift():
+    box = admin_box()
+    if box is None:
+        return jsonify(error="Событие не найдено"), 400
     data = request_data()
     name = data.get("name")
     link = data.get("link")
@@ -148,18 +213,21 @@ def api_admin_add_gift():
         return jsonify(error="Ссылка должна начинаться с http:// или https://"), 400
 
     with lock:
-        gift = add_gift("birthday", name, link)
+        gift = add_gift(box, name, link)
     return jsonify(gift), 201
 
 
 @api.route("/admin/gifts/<int:number>", methods=["DELETE"])
 @admin_required
 def api_admin_delete_gift(number):
-    gift_id = f"birthday-{number}"
+    box = admin_box()
+    if box is None:
+        return jsonify(error="Событие не найдено"), 400
+    gift_id = f"{box}-{number}"
     with lock:
         bought = load_bought()
         if gift_id in bought:
             return jsonify(error="Нельзя удалить подарок, который уже отметили как купленный"), 409
-        if not delete_gift("birthday", number):
+        if not delete_gift(box, number):
             return jsonify(error="Подарок с таким номером не найден"), 404
     return jsonify(ok=True)
