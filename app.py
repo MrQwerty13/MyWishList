@@ -1,3 +1,4 @@
-import flaskapp
+from flaskapp import app, run
 
-flaskapp.run()
+if __name__ == "__main__":
+    run()
