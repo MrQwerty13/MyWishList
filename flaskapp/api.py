@@ -6,8 +6,8 @@ from urllib.parse import urlsplit
 
 from flask import Blueprint, abort, jsonify, request, session
 
-from config import BOXES, PASS_FILE
-from storage import add_gift, delete_gift, load_bought, read_contacts, read_gifts, save_bought
+from .config import BOXES, PASS_FILE
+from .storage import add_gift, delete_gift, load_bought, read_contacts, read_gifts, save_bought
 
 api = Blueprint("api", __name__, url_prefix="/api")
 lock = threading.Lock()

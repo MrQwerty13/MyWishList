@@ -2,7 +2,7 @@ import json
 import os
 import tempfile
 
-from config import BOUGHT_FILE, BOXES, CONTACTS_FILE
+from .config import BOUGHT_FILE, BOXES, CONTACTS_FILE
 
 
 def split_line(line, n):
