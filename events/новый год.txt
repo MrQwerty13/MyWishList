@@ -1,2 +1,25 @@
-# Новый год
-# Формат строки: 1 | Название | url:https://ссылка-на-товар
+# Формат строки:  номер | Название | url:ссылка
+# Номер задаёт порядок. Первые 5 показываются на главной, остальные на странице полного списка.
+# Не меняй номер у подарка, который уже могли отметить как купленный.
+
+1 | iPod shuffle 4 (2 GB) | url:https://www.avito.ru/novoe_devyatkino/audio_i_video/ipod_shuffle_42gbnovyy_akbgarantiyadostavka_8523176377?slocation=621540&c
+
+2 | Apple EarPods MiniJack | url:https://re-store.ru/catalog/MWU53/
+
+4 | Чехол на мой телефончик | url:https://market.yandex.ru/card/silikonovyy-chekhol-commo-shield-case-dlya-iphone-13-s-podderzhkoy-besprovodnoy-zaryadki-blac
+
+5 | Конструктор сборная модель FM Радио | url:https://market.yandex.ru/card/diy-konstruktor-sbornaya-model-fm-radio-v-prozrachnom-korpuse/5410579675?do-warem
+
+7 | Конструктор Печатная машинка | url:https://market.yandex.ru/card/konstruktor-pechatnaya-mashinka-6900/102229984003?do-waremd5=Yn3sz5pZ14_qd5BLyUTnEA&sponsor>
+
+8 | Игрушка на радиоуправлении | url:https://market.yandex.ru/card/igrushka-na-radioupravlenii-mashina-skorostnaya-ultimotors-spiro/4689192343?do-waremd5=E5oI7j_LdLOZLKdO4QWwaA&cpc=Uwml9FpyD6JoOVAuWzb8erNlWAATRH9w8PZBKw_iWkqb4RbrroLrIFg8GfRdg-jujISUqVaGCz-F32wghXcHuX6MjeoRytbT0HyaXz7wwCQE9AZ4p6f7dGa5k3KpNITHIBCx0WxmINejNuejGY4P2eD3JarDSWP-5QKLLCaI-fvDI8-ppNpgWZCjzpiJx5KgZ5o1jnVtfYHJnrhOxcgCsOH0eZ98dhlozk4Qyn8Uh-9ux9iXtP9qWTst9nLhqavQXucX77tXvHG0AyKv55GThq3hiM3KAqBj4gBQkID8pJ-KfQIzE58FNInONLXZCOTJowQZejP369YnXVwNv3MojkDUIiOcrXCIQZPzWCACEV4V9n2j8xuKlwtPx_mgeYlq1EZH2qUVw58B-8zI5pWBMaUyF_zd86QqKtqkJodcKjsuDVJrSEJK2lX2BqiXRcSdJN_rv_mCI0WVyNYL932MWQVbwWYcAlUlIiP-csdNPORKKGo95AxIZya_gl4rDUEOdOW3b9pEcrV9fER3hA0KUw%2C%2C&nid=62374095&ogV=405&bnplSelectedPlan=6
+
+9 | Parker Jotter Monechrome XL SE20 Black | url:https://parkerclub.ru/sharikovaja-ruchka-parker-jotter-monochrome-xl-se20-black-ct
+
+10 | Поло Oracle Red Bull Racing | url:https://market.yandex.ru/card/futbolka-polo-s-vyshivkoy-redbull-formula-1-gonochnaya/233772857459785729?do-waremd5=jtc2zlw15GYCjVncPxaV1A&cpc=9Dg0o0Qt-EKGwuxBI9bGKYOcYbkCP-zgNfDAJ4XhbnHUVZCA9CAvn5U2EMyVlyqtVpMjVVr9I2dNPJN6MwqLDEaSvok9aQMKr19T-0Csh0Qd0dgVdknwiPaIaaWWAD1jSUGMVJS8HnOv6olNhOMnyWuV4QuHGcxkzSg5_fodgUSk2k5AXcFUav6KBtDBoleAmXqLaDbC38Oqk_n6-XaSChdBtPfKV5KUf3C9_cGh1AQtQOgstAEhSnzKdLc6l4Ko8g0RpP9Xy9VHRlpeBh_v39B14ZwP4qdqND1hUd-UtoNH4is8607jlj1s9VXsTWa7QqSs4Q5zg2BtEEd0grUU-NH5CY18wRaZDk61VtRlomU688IzxaIZk2QOBi28YxCc9afAuPS_jVMrb7aCKCUpJ9nVw7PyEogFqUyOtiVJSawQTMaLWhlKWx0vQk3ENvxDltRazTGIu_BHKtoxWWHt3A%2C%2C&nid=69647598&ogV=405&bnplSelectedPlan=6
+
+11 | Мини камера-брелок Kodak | url:https://market.yandex.ru/card/mini-kamera-brelok-kodak-charmera-1987-sluchaynaya-korobka-blind-box/5541980706?do-waremd5=45oSfTBeMwjXb1p134-QSg&sponsored=1&cpc=-N_JJeO82DInoOV4Vvx6a_IEvq0gjbBpVA5p8i_RY8AqooHw81q2LRXpWk5R_6e10MW6yHePZG31CVKN0zEi3bSGxMOVu6uTpTlYMI0PetyiY1EmoZRY7HvV4GFGyOe1TchBzsN5X7Ip4REilaVpOBBF9mpXwVm3xlNrJ4W4d8wUPRwrzMjkz4sh_6tkCyxx9qUbWL72CdxhL7ULmJeMG7X35atmJHfNgME-XStXzS_2QQmwcgh9UqMXdBYrcBkRArYiSXSMF3joQ9oNi6LavwnsigaVqGQ1zjK_lgLq5jIu6rzIsU4xla2MG45DnUe0x89J0c8pR_WngtHnti_7Za4HZNrCa5IG4vOh3--51n9lD5qXD9yW6WZnpYPpWU-kwbkRNRiLUVCMczuRR0Ry6D2YnR3gvzveXMwDTXCB9Lwqw1XQsGYRNF6SA9dwvW-5aOEkWBwn1oc2AM1hdfSJpSQq9DfM3d8qsJ9BDcroGTkbVYYB31qVqgbTYFxIkRa6bbSiXZkaUjM%2C&nid=26994650&ogV=405#fullSpecsAnchorId
+
+12 | Быстрое зарядное устройство COMMO 140W | url:https://market.yandex.ru/card/bystroye-zaryadnoye-ustroystvo-commo-core-140-3xusb-c-140-vt-sero-zelenyy/103585934358?do-waremd5=CIq5jXYQ-nieDhAIAYvz9A&cpc=8-Unlv0U_z-dzhMM_NIN4PmfaqnRV7fCk3iEnr8bS4VVT8yKrTUk-Z9WMEzgLAqXZAUTRfB_7H30YEjJv4Od5480YXRoNtiHhDGDu8HdHFSKO2T8h1wX0OwB2J8B_lj68WfwFbM8m-k7xtU7ddyc4mZnq19iV2MN5plEF_deyYRJ70eydwtkS9x5UxAogamY8bjMhNzHl1N1Ny_8LrztBlVH2a3Wqc4N6MC7CNKZmL6xhkmDstiJDLc2p0P1Zwd160hXCVIgWOH6tFVaXRZZQ3qd_ALq6HO9GZupci7qGYVAmZTbVchzKbJjOhXxj1KeF5GBpCYf0pE5TWh9CSLLm0HrU6Uh40JXhV0cZacPTagwC8AoumdAtEunOb_tLmvDj4GTZt93z3EKDDpjQvBt3XbL8wosqBjATR6QSjn__NSHFKtAOHRYwJsQttc2xxkUiZSKKM8XzBl6k1ZXnebIwgqg9JrX_VrWhegpcQd8k71VuM5CJzNW0ub692DThN7eiq_KIAnlu-1I0919oUo4Sw%2C%2C&nid=70221481&ogV=405&bnplSelectedPlan=6
+
+13 | Плащ-дождевик | url:https://market.yandex.ru/card/dozhdevik-plashch-s-kapyushonom-vetrovka-dlya-rybalki-turisticheskiy-molti-alatau-krasnyy/101907943785?do-waremd5=GX5BaxTa6hjTHQGBTSC4Sg&sponsored=1&cpc=CT6EeDCZj9Y7dhouqjafa8WbHkQCKQG0Dgw5Iz0MxQtZ5DhWrQaeQH3Uw__OfrqxJhLLIiIee_v0og7D8C-lllxYokxwejH4IVcbtK-wvBVzyru5fazJJIv0V0EUSuyxF25azuDGnrbrjovxeoF4E0AB94e1LtwRhG5lrZOB7sSchAa-Kyx4bPed4YG8I9jYpIFm_nFrKi55bzmKNquqBUzf8Syk7PlVqmvGE_ra1l9pVLux8IoVxmm64e5oji1RiWnKe9CA3eYP_Hq2zR7fCRfhBVpVfAT5sBUmlWgYJ6wnVy0Xgb1OU43C5Wo2sUk7spuxYaGBzVwmPcAsfirGwbZYyZ7dArntPM4itvldUBXpznjlkIwJIu6oXFYX8WuusHgpmyeyW8hrNqBpUVuEH2QqYMDdIzCV3sSVVySRLOfAt6cDPmkZb-y92Ed3owJsJamTq_rZGQhvNuuQsE1bolpEQrHovjeoGO_iBQO1LdrvofBzV9pH2VTYAFGufJth2GKc0O7qsi1y_8dKiGd6O4uTX2t0qkj8MGj0zp5XXRP_NKA3V3xxe2ukkns2ZQ0oqVch1rYE9k8%2C&nid=68463858&firstOpenOskuId=101907943787&firstOpenOfferId=RbcQfeAnYOgu2jHJUGeceQ
